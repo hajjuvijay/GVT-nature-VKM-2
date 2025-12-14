@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VKM groups - Products</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">VKM groups</a>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="manage-products.html" class="nav-link">Manage Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sales-report.html" class="nav-link">Sales Report</a>
+                    </li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="content-wrapper">
+            <!-- Products Section -->
+            <section class="products-section">
+                <h1 class="page-title">Our Products</h1>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <aside class="cart-section">
+                <div class="cart-header">
+                    <h2>Shopping Cart</h2>
+                    <button type="button" class="btn-clear" id="clearCart">Clear Cart</button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                    <p class="empty-cart">Your cart is empty</p>
+                </div>
+                <div class="cart-footer">
+                    <div class="bill-summary">
+                        <div class="bill-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="bill-row">
+                            <span>Tax (10%):</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="bill-row total">
+                            <span>Total:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-pay" id="payNow">Pay Now</button>
+                    <button type="button" class="btn-print" id="printBill">Print Bill</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div class="modal" id="qrModal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Payment QR Code</h2>
+            <div class="qr-container">
+                <canvas id="qrcode"></canvas>
+            </div>
+            <p class="payment-amount">Amount: <span id="paymentAmount">$0.00</span></p>
+            <p class="payment-info">Scan this QR code to complete payment</p>
+            <button type="button" class="btn-confirm" id="confirmPayment">Confirm Payment</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
